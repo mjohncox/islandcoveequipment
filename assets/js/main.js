@@ -1,7 +1,7 @@
 /* Island Cove Equipment LLC — Main Site JS */
 (function () {
   // Replace with your deployed Google Apps Script Web App URL after setup (see apps-script/README.md)
-  const FORM_ENDPOINT = "";
+  const FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbxvtEqbtdBQIc6Xa1GIGjdW7Brlu4HH3yJ4dr0dbMaVTOJ9omx3oIeXiZBtqvcdqeqj/exec";
 
   // Mobile menu toggle
   const toggle = document.querySelector(".menu-toggle");
