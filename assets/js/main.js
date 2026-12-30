@@ -2,6 +2,8 @@
 (function () {
   // Replace with your deployed Google Apps Script Web App URL after setup (see apps-script/README.md)
   const FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbxvtEqbtdBQIc6Xa1GIGjdW7Brlu4HH3yJ4dr0dbMaVTOJ9omx3oIeXiZBtqvcdqeqj/exec";
+  // Icebox Accounting lead intake (primary). The Apps Script above stays on as a backup copy to the Website Leads sheet.
+  const ICEBOX_ENDPOINT = "https://icebox-accounting.apps.grok.bot/api/public/leads/6ca6cf30-3712-41a9-9f4b-31b49015d740";
 
   // Mobile menu toggle
   const toggle = document.querySelector(".menu-toggle");
@@ -30,6 +32,12 @@
   // Native Lead Form
   const form = document.getElementById("lead-form");
   if (!form) return;
+  const startedAt = Date.now();
+  const utm = {};
+  try {
+    const qs = new URLSearchParams(window.location.search);
+    ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"].forEach((k) => { if (qs.get(k)) utm[k] = qs.get(k); });
+  } catch (_) {}
 
   const hearSelect = document.getElementById("hear-about");
   const otherWrap = document.getElementById("other-specify-wrap");
@@ -124,12 +132,20 @@
     submitBtn.textContent = "Sending request...";
 
     try {
-      const res = await fetch(FORM_ENDPOINT, {
+      const iceboxPayload = Object.assign({}, payload, utm, { services: services, startedAt: startedAt });
+      const sendIcebox = fetch(ICEBOX_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(iceboxPayload)
+      }).then((r) => { if (!r.ok) throw new Error("Icebox HTTP " + r.status); return r; });
+      const sendSheet = fetch(FORM_ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify(payload)
-      });
-      if (!res.ok) throw new Error("HTTP " + res.status);
+      }).then((r) => { if (!r.ok) throw new Error("Sheet HTTP " + r.status); return r; });
+      // Succeed if either destination accepted the lead.
+      const results = await Promise.allSettled([sendIcebox, sendSheet]);
+      if (!results.some((x) => x.status === "fulfilled")) throw new Error("All lead destinations failed");
       form.reset();
       if (otherWrap) otherWrap.style.display = "none";
       showStatus(
