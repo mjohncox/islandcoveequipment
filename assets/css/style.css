@@ -266,13 +266,13 @@ li { margin-bottom: 0.45rem; }
   height: 100%;
   object-fit: cover;
   object-position: center 45%;
-  filter: brightness(0.46) contrast(1.06);
+  filter: brightness(0.72) contrast(1.05) saturate(1.05);
 }
 .hero::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(105deg, rgba(23,25,28,0.88) 0%, rgba(23,25,28,0.62) 52%, rgba(23,25,28,0.3) 100%);
+  background: linear-gradient(105deg, rgba(23,25,28,0.78) 0%, rgba(23,25,28,0.45) 52%, rgba(23,25,28,0.12) 100%);
 }
 .hero-content {
   position: relative;
@@ -295,6 +295,7 @@ li { margin-bottom: 0.45rem; }
   margin-bottom: 1.15rem;
 }
 .hero h1 { color: var(--white); margin-bottom: 0.4rem; }
+.hero h1, .hero-tagline, .hero-desc { text-shadow: 0 1px 12px rgba(0,0,0,0.45); }
 .hero-tagline {
   font-size: clamp(1.1rem, 2.2vw, 1.38rem);
   font-weight: 700;
