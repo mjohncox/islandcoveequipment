@@ -277,7 +277,8 @@ li { margin-bottom: 0.45rem; }
 .hero-content {
   position: relative;
   z-index: 2;
-  padding: 86px 0 76px;
+  padding-top: 86px;
+  padding-bottom: 76px;
   max-width: 720px;
 }
 .hero-badge {
@@ -760,7 +761,7 @@ table.compare tbody td.col-best { background: var(--red-soft); font-weight: 600;
   body { padding-bottom: 66px; }
   .section { padding: 52px 0; }
   .hero { min-height: 520px; }
-  .hero-content { padding: 64px 0 56px; }
+  .hero-content { padding-top: 64px; padding-bottom: 56px; }
   .grid-2, .grid-3, .grid-4, .ba-grid, .form-row, .form-row-3, .check-grid { grid-template-columns: 1fr; }
   .menu-toggle { display: inline-flex; }
   .nav-cta { display: none; }
