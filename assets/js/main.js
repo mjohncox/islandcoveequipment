@@ -143,9 +143,9 @@
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify(payload)
       }).then((r) => { if (!r.ok) throw new Error("Sheet HTTP " + r.status); return r; });
-      // Succeed if either destination accepted the lead.
-      const results = await Promise.allSettled([sendIcebox, sendSheet]);
-      if (!results.some((x) => x.status === "fulfilled")) throw new Error("All lead destinations failed");
+      // Only Icebox counts as sent; the Sheet is a best-effort backup copy.
+      sendSheet.catch(() => {});
+      await sendIcebox;
       form.reset();
       if (otherWrap) otherWrap.style.display = "none";
       showStatus(
